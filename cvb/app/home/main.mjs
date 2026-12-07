@@ -41,7 +41,7 @@ const lang = getLanguage();
  * LaTeX 字标:抬起的**大写 A**、下沉的**大写 E**,衬线字体。字标本身就是 L^A T_E X,不是小写 —— 
  * 权威定义见 LaTeX 内核 ltlogos.dtx,kern 值也照它抄(见 home.css),**不是斜体**。
  * 字体是**真的 Latin Modern**,从 ccs 的 fonts 模块走 jsDelivr(@font-face 在 home.html 头部,
- * 因为它要 {{CCS_PIN}} 与 {{CCS_CDN}})—— 招牌值得驮这一份,不用系统衬线糊弄。
+ * 因为它要 {{CCS_ASSETS}})—— 招牌值得驮这一份,不用系统衬线糊弄。
  */
 const latexLogo = () =>
   h(

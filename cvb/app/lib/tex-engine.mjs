@@ -1,15 +1,15 @@
 // 浏览器端 TeX 引擎客户端 —— 纯 PDF 形态的编译入口。
 //
 // 形态:懒加载 texlyre-busytex wrapper(jsDelivr /npm/)+ 我们的裁剪引擎资产
-// (jsDelivr /gh/onegbnet/ccs@<ccs-pin sha>/tex-engine/,icu + core 两包全量 preload),
-// 在客户端补一层 Cache API 资产缓存(**按资产版本键,不按 URL**——pin bump 会换址
-// 但字节没变),对外只暴露 compileTex / preloadEngine / isEngineReady。
+// (jsDelivr /npm/@pckgs/ccs@<版本>/tex-engine/,icu + core 两包全量 preload),
+// 在客户端补一层 Cache API 资产缓存(**按资产版本键,不按 URL**——地址换了
+// 不等于字节变了),对外只暴露 compileTex / preloadEngine / isEngineReady。
 //
 // 配置注入(本模块只消费不生产,由 worker 侧渲染进 HTML,见 src/tex-engine-config.mjs):
 //   window.__TEX_ENGINE__ = { wrapperUrl, assetBase, assetVersion, useWorker?, workerUrl? }
 // wrapperUrl/assetBase 由 ccs 的 mjs/runtime/tex-engine-cdn.mjs helper 生成;
 // assetVersion 是**资产版本号**(wrapper npm 版本 + ccs 裁剪修订号,如 '1.3.1-r7'),
-// 缓存键用它而非含 pin SHA 的 URL。
+// 缓存键用它而非资产 URL。
 //
 // 执行线程(重要):默认 **worker 模式**——编译几秒到几十秒,跑主线程会把页面卡死。
 // wrapper 自己会 `new Worker(`${assetBase}/busytex_worker.js`)`,而 assetBase 跨域
@@ -122,7 +122,7 @@ function emitProgress(event) {
 /* ------------------------------------------------------- Cache API 缓存层 */
 //
 // 只缓存 assetBase 下的引擎资产。键 = 资产版本 + 文件相对路径(缓存名带版本,
-// 键 URL 也带版本),与 pin SHA 无关。任何一步失败都 try/catch 降级、穿透到网络
+// 键 URL 也带版本),与资产地址无关。任何一步失败都 try/catch 降级、穿透到网络
 // (Safari 隐私模式 / 存储配额耗尽 / 无 Cache API 环境)。
 
 let cachePromise = null;

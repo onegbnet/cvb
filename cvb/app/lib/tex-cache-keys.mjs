@@ -4,9 +4,8 @@
 //   - 用户先在兼容模式(主线程)编译过,再切到 worker 模式 → 直接命中,不重下 35MB;
 //   - 反之亦然。
 //
-// 键的形态刻意**不含 URL**:assetBase 里的 pin SHA 会因为任何一次 ccs publish 而变
-// (ccs-pin.json 是浏览器组件与引擎资产共用的同一个 pin),而引擎字节通常没变。
-// 键按 assetVersion(= ccs TEXLYRE_BUSYTEX_VERSION)走,pin bump 不会让用户重下。
+// 键的形态刻意**不含 URL**:assetBase 换地址(换主机、换 npm 包版本)不等于引擎字节变了。
+// 键按 assetVersion(= ccs TEX_ENGINE_ASSET_VERSION)走,字节没变就不会让用户重下。
 // **代价**:资产内容变了而版本号没 bump,用户会吃陈旧缓存 —— 改资产必须 bump 版本号。
 //
 // 两处消费方都只能读常量、不引入运行时依赖(worker shim 是拼字符串生成的经典脚本)。

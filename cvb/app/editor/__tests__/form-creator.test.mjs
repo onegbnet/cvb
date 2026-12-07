@@ -1,12 +1,17 @@
 /** @jest-environment jsdom */
 import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+
+// ccs 是 sibling 仓(同构建脚本的 ../ccs 约定)
+const CCS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../ccs');
 
 const ccsSandbox = { document, console };
 ccsSandbox.window = ccsSandbox;
 const ccsContext = vm.createContext(ccsSandbox);
-vm.runInContext(readFileSync('/workspace/ccs/re/client.mjs', 'utf8'), ccsContext, { filename: 'ccs/re/client.mjs' });
-vm.runInContext(readFileSync('/workspace/ccs/field/client.mjs', 'utf8'), ccsContext, { filename: 'ccs/field/client.mjs' });
+vm.runInContext(readFileSync(path.join(CCS, 're/client.mjs'), 'utf8'), ccsContext, { filename: 'ccs/re/client.mjs' });
+vm.runInContext(readFileSync(path.join(CCS, 'field/client.mjs'), 'utf8'), ccsContext, { filename: 'ccs/field/client.mjs' });
 globalThis.CCSRe = ccsSandbox.CCSRe;
 globalThis.Field = ccsSandbox.Field;
 window.CCSRe = ccsSandbox.CCSRe;
